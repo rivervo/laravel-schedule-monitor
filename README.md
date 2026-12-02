@@ -180,6 +180,41 @@ cargo test
 
 The tests use SQLite in memory and read the schedule from a JSON file.
 
+### Testing `schedule-monitor:sync` in your application
+
+Inside `cargo test`, the running binary is the test harness, not your application, so `schedule-monitor:sync` can't read the schedule from it and fails. Give your test application a program that prints the schedule instead. Save the output of `schedule:list --json` as a fixture:
+
+```shell
+laravel schedule:list --json > tests/fixtures/schedule.json
+```
+
+Then add a second `ScheduleMonitorServiceProvider` to the test application, which reads that file. The later provider replaces the first one's settings, so repeat any `task(..)` options your application sets. Call `ignore_migrations()` on it, since the application's own provider registers the migration already:
+
+```rust,ignore
+fn app_with_listed_schedule() -> Application {
+    app::testing::configure()
+        .with_providers(|providers| {
+            providers.add(
+                ScheduleMonitorServiceProvider::new()
+                    .ignore_migrations()
+                    .schedule_command("cat", ["tests/fixtures/schedule.json"]),
+            );
+        })
+        .create()
+}
+
+#[laravel::test(app = app_with_listed_schedule)]
+async fn the_schedule_is_monitored(app: Application) -> laravel::Result<()> {
+    app.command("schedule-monitor:sync").await.assert_successful();
+
+    let task = MonitoredScheduledTask::find_by_name("inspire").await?.unwrap();
+    assert_eq!(task.cron_expression, "0 * * * *");
+    Ok(())
+}
+```
+
+The program runs from the crate's folder, so the path is relative to it. Update the fixture when you change the schedule. Version 0.2 reads the schedule in process, and this setup is then no longer needed.
+
 ## License
 
 The MIT License (MIT). See [LICENSE.md](LICENSE.md).
