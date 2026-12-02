@@ -49,7 +49,10 @@ fn provider() -> ScheduleMonitorServiceProvider {
 }
 
 fn create() -> Application {
-    let output = workdir().join("echoes.txt");
+    // each test app writes its own output file: tests run the schedule in parallel
+    static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let output = workdir().join(format!("echoes-{n}.txt"));
     Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_envs([("DATABASE_URL", "sqlite::memory:")])
