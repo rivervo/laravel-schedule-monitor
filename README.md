@@ -5,7 +5,7 @@
 > [!NOTE]
 > This is a community port maintained by [Rivervo](https://github.com/rivervo). It is not an official Spatie package. It follows spatie/laravel-schedule-monitor **4.3.4**: the same two tables and columns, the same commands and settings, and the same log items and meta, with Rust naming. All credit for the design goes to [Spatie](https://spatie.be) and the package's contributors.
 >
-> Version 0.1 ports the core of the package. [Not yet ported](#not-yet-ported-planned-for-02) lists what follows in 0.2.
+> This version ports the core of the package. [Not yet ported](#not-yet-ported-planned-for-a-later-release) lists what follows in a later release.
 
 - [Installation](#installation)
 - [Usage](#usage)
@@ -14,7 +14,7 @@
 - [Cleaning the log](#cleaning-the-log)
 - [Configuration](#configuration)
 - [Differences from spatie/laravel-schedule-monitor](#differences-from-spatielaravel-schedule-monitor)
-- [Not yet ported (planned for 0.2)](#not-yet-ported-planned-for-02)
+- [Not yet ported (planned for a later release)](#not-yet-ported-planned-for-a-later-release)
 - [Testing](#testing)
 - [License](#license)
 
@@ -102,7 +102,7 @@ Run `schedule-monitor:sync` again after you change these options.
 
 ## How the monitor reads your schedule
 
-Laravel Rust 0.1 doesn't let a package read the schedule inside its own process. So `schedule-monitor:sync` and `schedule-monitor:list` run your application's binary, the one that runs them, with `schedule:list --json`, and read the tasks from its output. This has some limitations:
+Laravel Rust 0.2 doesn't let a package read the schedule inside its own process. So `schedule-monitor:sync` and `schedule-monitor:list` run your application's binary, the one that runs them, with `schedule:list --json`, and read the tasks from its output. This has some limitations:
 
 - The commands start a second process of your application, which boots it once more.
 - `schedule:list --json` doesn't say whether a callback is a job, a named callback, a program, or a shell command. So `type` is `command` for an application command, `closure` for a closure without a name, and `NULL` for every other task.
@@ -116,7 +116,7 @@ To run another program, for example in tests, set it on the provider. It must pr
 ScheduleMonitorServiceProvider::new().schedule_command("cat", ["tests/schedule.json"])
 ```
 
-Version 0.2 will read the schedule in process with `Schedule::tasks()`, once that API is released in Laravel Rust, and set the options on the task itself. The workaround and these limitations then go away.
+A later release will read the schedule in process with `Schedule::tasks()`, once that API is released in Laravel Rust, and set the options on the task itself. The workaround and these limitations then go away.
 
 ## Cleaning the log
 
@@ -166,7 +166,7 @@ Application::configure()
 - Background tasks (`runInBackground`) don't exist in Laravel Rust, so `BackgroundCommandListener` isn't needed.
 - Custom model classes (`models` in the config) aren't supported: Rust models aren't swapped at runtime.
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
 - Reading the schedule in process with `Schedule::tasks()`, and setting the options on the task itself, once Laravel Rust releases that API.
 - Oh Dear: syncing with Oh Dear in `schedule-monitor:sync`, the ping jobs, `doNotMonitorAtOhDear`, `schedule-monitor:verify`, the `OhDearPingFailed` event, and the `oh_dear` settings. The `ping_url`, `registered_on_oh_dear_at`, and `last_pinged_at` columns are in the migration already.
@@ -213,7 +213,7 @@ async fn the_schedule_is_monitored(app: Application) -> laravel::Result<()> {
 }
 ```
 
-The program runs from the crate's folder, so the path is relative to it. Update the fixture when you change the schedule. Version 0.2 reads the schedule in process, and this setup is then no longer needed.
+The program runs from the crate's folder, so the path is relative to it. Update the fixture when you change the schedule. Once a later release reads the schedule in process, this setup is no longer needed.
 
 ## License
 

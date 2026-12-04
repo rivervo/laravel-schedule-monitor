@@ -1,6 +1,6 @@
 //! The application's scheduled tasks as the monitor sees them: `Support\ScheduledTasks`.
 //!
-//! Laravel Rust 0.1 doesn't let a package read the schedule in its own process, so the monitor
+//! Laravel Rust 0.2 doesn't let a package read the schedule in its own process, so the monitor
 //! runs the application's binary with `schedule:list --json` and reads the tasks from its output.
 
 use std::collections::HashSet;
