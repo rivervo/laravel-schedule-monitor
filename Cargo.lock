@@ -635,6 +635,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cronexpr"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01225b030683e88b81b75dffbec7eb995c4f23f5a9840de9f5a2e1d58f60c82a"
+dependencies = [
+ "jiff 1.1.1",
+]
+
+[[package]]
 name = "crossbeam-channel"
 version = "0.5.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2134,7 +2143,7 @@ dependencies = [
  "bytes",
  "clap",
  "comfy-table",
- "cronexpr",
+ "cronexpr 1.7.2",
  "futures-util",
  "hex",
  "inventory",
@@ -2226,7 +2235,7 @@ dependencies = [
 name = "laravel-schedule-monitor"
 version = "0.3.0"
 dependencies = [
- "cronexpr",
+ "cronexpr 2.0.0",
  "laravel-rust",
  "serde",
  "serde_json",
