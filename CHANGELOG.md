@@ -4,6 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.3.1 — 2026-12-10
+
+- Updated `cronexpr` to 2.0.
+
 ## 0.3.0 — 2026-12-09
 
 - Requires laravel-rust 0.3 (`laravel-rust = "0.3"`; unified database API without sqlx, CSRF mismatches answered with 403). The migration takes `&laravel::db::Connection` instead of the removed `AnyConnection`.
