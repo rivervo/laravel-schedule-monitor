@@ -1,0 +1,13 @@
+{
+  "ports": "spatie/laravel-schedule-monitor",
+  "parity": "partial",
+  "missing": [
+    "Reading the schedule in process and chaining monitor options on the scheduled task itself",
+    "Oh Dear sync in schedule-monitor:sync",
+    "Oh Dear ping jobs and the OhDearPingFailed event",
+    "doNotMonitorAtOhDear option and oh_dear settings",
+    "schedule-monitor:verify command",
+    "Custom model classes (models setting)",
+    "Model factories"
+  ]
+}
